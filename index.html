@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Supermodel Prompt Studio</title>
+
+<style>
+body{
+background:#0f0f0f;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:30px;
+}
+button{
+padding:12px 20px;
+margin:8px;
+border-radius:8px;
+border:none;
+font-size:15px;
+cursor:pointer;
+}
+.random{background:#7c3aed;color:white}
+.copy{background:#10b981;color:white}
+textarea{
+width:90%;
+height:260px;
+margin-top:20px;
+border-radius:10px;
+padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌌 AI Supermodel Prompt Studio</h1>
+<p>COSMIC GOD MODE × OMEGA UNIVERSE</p>
+
+<button class="random" onclick="generate()">Generate Prompt</button>
+<button class="copy" onclick="copy()">Copy</button>
+
+<br>
+
+<textarea id="prompt"></textarea>
+
+<script>
+
+function r(a){return a[Math.floor(Math.random()*a.length)]}
+
+const models=[
+"Southeast Asian fashion model",
+"Mediterranean model",
+"Nordic model",
+"Brazilian beach model",
+"Afro-Caribbean model"
+]
+
+const outfits=[
+"luxury resort swimwear",
+"designer beachwear",
+"minimalist summer fashion",
+"elegant tropical swimwear"
+]
+
+const locations=[
+"Maldives tropical beach",
+"Bora Bora lagoon",
+"Santorini coastline",
+"Amalfi Coast terrace",
+"Bondi Beach shoreline"
+]
+
+const lighting=[
+"golden hour sunlight",
+"tropical daylight",
+"sunset rim lighting",
+"blue hour glow"
+]
+
+const camera=[
+"cinematic tracking shot",
+"drone aerial reveal",
+"editorial portrait framing",
+"low-angle fashion shot"
+]
+
+function generate(){
+
+let prompt=
+`A high-fashion editorial scene featuring a ${r(models)} wearing ${r(outfits)} at ${r(locations)}.
+
+Lighting: ${r(lighting)} creating cinematic highlights.
+
+Camera style: ${r(camera)} capturing movement and elegance.
+
+Ultra-detailed textures, natural skin tones, photorealistic fashion photography, luxury magazine aesthetic.
+
+--ar 9:16 --stylize 750`
+
+document.getElementById("prompt").value=prompt
+
+}
+
+function copy(){
+let t=document.getElementById("prompt")
+t.select()
+document.execCommand("copy")
+}
+
+</script>
+
+</body>
+</html>
